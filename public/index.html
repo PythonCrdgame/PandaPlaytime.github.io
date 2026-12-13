@@ -1,11 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="https://pyscript.net">
-    <script type="module" src="https://pyscript.net"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panda Playtime - Control Room</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="output">Loading Python...</div>
-    <script type="py" src="./main.py"></script>
+<header>
+  <h1>🐼 Panda Playtime <span>Control Room</span></h1>
+  <div id="conn" class="badge off">connecting…</div>
+</header>
+
+<div id="offline" class="notice" hidden>
+  The game is not running. Start it with <code>python panda_playtime_v7.py</code> and this page will reconnect by itself.
+</div>
+
+<main>
+  <section class="card" id="live">
+    <h2>Live panda</h2>
+    <canvas id="panda" width="300" height="300"></canvas>
+    <div class="status">
+      <div><b id="sceneName">—</b> <span id="phase" class="chip">—</span></div>
+      <div class="big"><span id="score">0</span> <small>pts</small></div>
+      <div class="muted" id="extra"></div>
+    </div>
+    <div class="meter" id="bellyBox" hidden><label>Belly</label><div class="track"><i id="belly"></i></div></div>
+    <div class="meter" id="joyBox" hidden><label>Joy</label><div class="track joy"><i id="joy"></i></div></div>
+  </section>
+
+  <section class="card" id="launch">
+    <h2>Launch a game</h2>
+    <div id="games" class="grid"></div>
+    <h3>Your panda</h3>
+    <div id="species" class="seg"></div>
+    <h3>Player name</h3>
+    <form id="nameForm" class="row">
+      <input id="name" maxlength="16" autocomplete="off" placeholder="Panda Pro">
+      <button type="submit">Save</button>
+    </form>
+    <div class="row">
+      <button id="btnRestart" class="ghost">↻ Restart game</button>
+      <button id="btnMenu" class="ghost">☰ Back to menu</button>
+    </div>
+  </section>
+
+  <section class="card" id="remote">
+    <h2>Playtime remote</h2>
+    <p class="muted">Controls the panda in the Python window (Playtime mode).</p>
+    <div id="foods" class="grid foods"></div>
+    <div class="row wrap">
+      <button data-cmd="pet">🤚 Pet</button>
+      <button data-cmd="tickle">😆 Tickle</button>
+      <button data-cmd="hat">🎩 Hat</button>
+      <button data-cmd="dance">💃 Dance</button>
+      <button data-cmd="sleep">😴 Sleep</button>
+      <button data-cmd="ball">⚽ Ball</button>
+    </div>
+  </section>
+
+  <section class="card" id="race" hidden>
+    <h2>Race tracker</h2>
+    <canvas id="map" width="320" height="230"></canvas>
+    <div id="raceInfo" class="muted"></div>
+    <div id="bars"></div>
+    <div class="row">
+      <button data-cmd="jump">⤴ Jump</button>
+      <button data-cmd="item">🎁 Use item</button>
+    </div>
+    <p class="muted small">Steering stays on the keyboard in the Python window.</p>
+  </section>
+
+  <section class="card" id="scores">
+    <h2>High scores</h2>
+    <div id="tabs" class="seg"></div>
+    <table><thead><tr><th>#</th><th>Name</th><th>Score</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
